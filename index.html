@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; frame-src https://www.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ponto da Equipe (demonstração)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="abertura"><img src="img/logo.png" width="271" height="60" alt="Axalum - Projetos e Estruturas Metálicas"></div>
+<div class="aviso">DEMONSTRAÇÃO: não vale como ponto oficial. Use somente nomes fictícios.</div>
+<div class="caixa">
+
+<form class="card" id="entrada" autocomplete="off">
+ <svg class="marcador" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="#10231f" stroke="#3ee6a8" stroke-width="3"/><path d="M38 20v19l13 8" fill="none" stroke="#eef3f8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <h1>Ponto da Equipe</h1>
+ <p>Registre a jornada de teste.</p>
+ <label for="nome">Nome fictício do funcionário</label>
+ <input id="nome" maxlength="40" placeholder="Ex.: Ana Teste" required>
+ <button>Entrar</button>
+ <button type="button" class="sec" id="gestorBtn">Ver painel do RH</button>
+</form>
+
+<div id="func" class="caixa" style="padding:0" hidden>
+ <div class="topo"><strong id="ola"></strong><button class="sec sair">Sair</button></div>
+ <div class="abas"><button id="abaBater">Bater ponto</button><button class="sec" id="abaHist">Meu histórico</button></div>
+ <div id="telaBater" class="caixa" style="padding:0">
+  <div class="card">
+   <div id="relogio"></div><p class="centro" id="hoje"></p>
+   <p class="centro" id="tipo" role="status"></p>
+   <small>Sua localização é consultada somente ao registrar o ponto e fica visível ao RH. Para exibir o mapa, as coordenadas são enviadas ao OpenStreetMap. Mesmo sem localização, o ponto é registrado.</small>
+   <button id="bater">Registrar ponto</button>
+  </div>
+  <div class="card" id="comp" role="status" hidden></div>
+ </div>
+ <div class="card" id="telaHist" hidden></div>
+</div>
+
+<div id="gestor" class="caixa" style="padding:0" hidden>
+ <div class="topo"><strong>Painel do RH</strong><button class="sec sair">Sair</button></div>
+ <form class="card" id="novoLocal" autocomplete="off">
+  <h2>Sedes e obras</h2>
+  <label for="lNome">Nome do local</label><input id="lNome" maxlength="40" placeholder="Ex.: Obra Teste 1" required>
+  <label for="lRua">Rua ou avenida</label><input id="lRua" maxlength="80" placeholder="Ex.: Rua Exemplo" required>
+  <label for="lNum">Número (ou S/N)</label><input id="lNum" maxlength="10" placeholder="Ex.: 100" required>
+  <label for="lBairro">Bairro</label><input id="lBairro" maxlength="50" placeholder="Ex.: Centro" required>
+  <label for="lCidade">Cidade</label><input id="lCidade" maxlength="50" placeholder="Ex.: São Paulo" required>
+  <label for="lUF">Estado</label><select id="lUF" required><option value="">Escolha</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
+  <label for="lCoord">Coordenadas (latitude, longitude)</label><input id="lCoord" placeholder="-23.550520, -46.633308" required>
+  <button type="button" class="sec" id="aqui">Estou no local: usar minha posição</button>
+  <label for="lRaio">Raio permitido, em metros</label><input id="lRaio" type="number" min="30" max="5000" value="150" required>
+  <button>Cadastrar local</button>
+  <small id="lMsg" role="status"></small>
+  <div id="locais" class="caixa" style="padding:0"></div>
+ </form>
+ <div class="card">
+  <p>Na demonstração, o painel não tem senha.</p>
+  <div id="lista" class="caixa" style="padding:0"></div>
+  <button id="exportar">Exportar planilha (CSV)</button>
+  <button class="sec" id="limpar">Apagar dados de teste</button>
+ </div>
+</div>
+<p class="centro"><small id="status">Os dados ficam somente neste navegador.</small></p>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
